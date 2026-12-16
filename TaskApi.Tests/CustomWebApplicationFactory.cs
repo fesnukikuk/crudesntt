@@ -17,9 +17,9 @@ namespace crudesnt.Tests;
 // 3. TestMicrosoftAuthHandler untuk mensimulasikan login Microsoft (sementara Policy 3 User & CSRF tetap 100% kode produksi!)
 public class CustomWebApplicationFactory : WebApplicationFactory<Program>
 {
-    public const string AllowedUser1Email = "user1@outlook.com";
-    public const string AllowedUser2Email = "user2@contoso.com";
-    public const string AllowedUser3Email = "user3@hotmail.com";
+    public const string AllowedUser1Email = "user100@outlook.com";
+    public const string AllowedUser2Email = "user200@contoso.com";
+    public const string AllowedUser3Email = "user300@hotmail.com";
     public const string NonAllowedUser4Email = "orangluar@outlook.com";
 
     private SqliteConnection? _connection;
