@@ -6,12 +6,12 @@ using Microsoft.AspNetCore.Authorization;                // Atribut [Authorize] 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using crudent.Auth;
-using crudent.Data;
-using crudent.DTOs;
-using crudent.Models;
+using crudesnt.Auth;
+using crudesnt.Data;
+using crudesnt.DTOs;
+using crudesnt.Models;
 
-namespace crudent.Controllers;
+namespace crudesnt.Controllers;
 
 [ApiController]
 [Route("api/v1/[controller]")] // Jalur endpoint: /api/v1/auth/...

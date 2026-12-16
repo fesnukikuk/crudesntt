@@ -1,7 +1,7 @@
 using System.Security.Claims; // Library standar .NET untuk membaca informasi identitas (Claims) pengguna
 
 namespace crudesnt.Auth;
-
+  
 // Helper pembaca klaim standar Microsoft Entra ID v2.0 (endpoint /common/v2.0)
 // Diperlukan karena akun Microsoft pribadi & kantor kadang menaruh email/ID di nama claim berbeda
 public static class MicrosoftClaimsHelper
@@ -32,7 +32,6 @@ public static class MicrosoftClaimsHelper
         return string.IsNullOrWhiteSpace(raw) ? null : raw.Trim().ToLowerInvariant();
     }
 
-    // Mengambil nama tampilan pengguna dari profil Microsoft
     public static string GetFullName(ClaimsPrincipal? principal)
     {
         if (principal is null) return "Microsoft User";

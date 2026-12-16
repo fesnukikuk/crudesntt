@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Options; // Tech stack Options Pattern bawaan .NET untuk membaca konfigurasi strongly-typed
 
 namespace crudesnt.Auth;
-
+  
 // Interface layanan Allowlist 3 User (Dependency Inversion agar mudah dipakai di OIDC Event, Policy, & Unit Test)
 public interface IAllowedUserService
 {

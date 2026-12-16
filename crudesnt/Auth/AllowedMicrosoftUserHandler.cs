@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization; // Tech stack Policy-Based Authorization bawaan ASP.NET Core
 
-namespace crudent.Auth;
+namespace crudesnt.Auth;
 
 // Persyaratan otorisasi khusus: user harus sudah login Microsoft DAN masuk dalam 3 akun AllowedUsers
 public sealed class AllowedMicrosoftUserRequirement : IAuthorizationRequirement

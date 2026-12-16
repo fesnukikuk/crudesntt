@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Authentication;   // Base class AuthenticationHandler
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace TaskApi.Tests;
+namespace crudesnt.Tests;
 
 // Handler autentikasi tiruan khusus lingkungan "Testing" (agar 'dotnet test' bisa menguji policy 3 user tanpa internet ke Azure)
 public sealed class TestMicrosoftAuthHandler : AuthenticationHandler<AuthenticationSchemeOptions>

@@ -1,4 +1,4 @@
-namespace crudent.Auth; // Namespace khusus komponen Autentikasi & Otorisasi Microsoft
+namespace crudesnt.Auth; // Namespace khusus komponen Autentikasi & Otorisasi Microsoft
 
 // Strongly-Typed Options Pattern: memetakan blok "MicrosoftAuth" di appsettings.json / User Secrets / Env Variables
 public sealed class MicrosoftAuthOptions

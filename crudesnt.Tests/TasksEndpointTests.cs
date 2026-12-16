@@ -1,12 +1,12 @@
 using System.Net;                 // HttpStatusCode (200, 201, 204, 400, 401, 403, 404)
 using System.Net.Http.Json;       // PostAsJsonAsync, PutAsJsonAsync, GetFromJsonAsync, ReadFromJsonAsync
 using Microsoft.Extensions.Options;
-using crudesnt .Auth;
-using crudesnt .DTOs;
-using crudesnt .Middleware;
+using crudesnt.Auth;
+using crudesnt.DTOs;
+using crudesnt.Middleware;
 using Xunit;                      // Tech stack xUnit ([Fact], [Theory], [InlineData], Assert)
 
-namespace crudesnt .Tests;
+namespace crudesnt.Tests;
 
 public class TasksEndpointTests : IClassFixture<CustomWebApplicationFactory>
 {
