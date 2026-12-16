@@ -17,3 +17,7 @@ dotnet build
 Setelah berjalan, buka di browser:
 - **Aplikasi Web:** `http://localhost:5150`
 ---
+
+<p align="center">
+  <img src="./{786A3273-E86E-451B-B774-535948410D52}.png" alt="" width="600">
+</p>
