@@ -15,7 +15,7 @@ RUN dotnet publish "crudesnt.csproj" -c Release -o /app/publish /p:UseAppHost=fa
 # Hanya memuat runtime ASP.NET Core (jauh lebih kecil & aman tanpa compiler)
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
 WORKDIR /app
-
+ 
 # Port HTTP default kontainer non-root di .NET 8+
 EXPOSE 8080
 

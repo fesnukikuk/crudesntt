@@ -5,7 +5,7 @@ using crudesnt.Auth;
 using crudesnt.Data;
 using crudesnt.DTOs;
 using crudesnt.Models;
-
+ 
 namespace crudesnt.Controllers;
 
 [ApiController] // Validasi DTO otomatis (400 Bad Request) & inferensi sumber parameter ([FromBody]/[FromRoute])

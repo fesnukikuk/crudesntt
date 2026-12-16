@@ -45,7 +45,7 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
                 ? "Silakan coba lagi atau kirimkan traceId ke tim support."
                 : exception.Message,
             Instance = httpContext.Request.Path
-        };
+        }; 
         problem.Extensions["traceId"] = httpContext.TraceIdentifier; // ID unik untuk mencocokkan keluhan user dengan log server
 
         httpContext.Response.StatusCode = statusCode; // Set status HTTP respons
