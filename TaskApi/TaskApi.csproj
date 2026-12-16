@@ -1,0 +1,31 @@
+﻿<!-- SDK Microsoft.NET.Sdk.Web mengaktifkan framework ASP.NET Core untuk membangun Web API -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- TargetFramework net8.0: menggunakan .NET 8 LTS (standar industri yang stabil) -->
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Nullable enable: membantu mencegah bug NullReferenceException sejak tahap kompilasi -->
+    <Nullable>enable</Nullable>
+    <!-- ImplicitUsings enable: otomatis menyertakan using dasar seperti System, Linq, dll. -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>424ec716-c0dd-47b3-af30-cb68a99a4e13</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Tech stack Autentikasi Microsoft (OpenID Connect / Microsoft Entra ID) resmi dari Microsoft -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="8.0.11" />
+
+    <!-- Tech stack EF Core (ORM) dengan driver database SQLite untuk belajar/lokal -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.11" />
+
+    <!-- Tooling EF Core untuk membuat & menerapkan file migrasi database (dotnet ef migrations) -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+
+    <!-- Tech stack OpenAPI/Swagger untuk dokumentasi & pengujian endpoint Web API interaktif -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+</Project>

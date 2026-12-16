@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk ke Akun Anda — crudesnt</title>
+  <style>
+    :root {
+      --ms-blue: #0067b8;
+      --ms-blue-hover: #005da6;
+      --text-main: #1b1b1b;
+      --text-muted: #5e5e5e;
+      --surface: #ffffff;
+      --surface-subtle: #f2f2f2;
+      --border: #d1d5db;
+      --danger: #c42b1c;
+      --success: #107c10;
+      --warn: #9d5d00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+      color: var(--text-main);
+      /* Latar belakang pastel lembut gaya Microsoft Fluent */
+      background:
+        radial-gradient(circle at 12% 18%, rgba(224, 231, 255, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 86% 24%, rgba(243, 232, 255, 0.85) 0%, transparent 48%),
+        radial-gradient(circle at 74% 84%, rgba(254, 240, 232, 0.85) 0%, transparent 48%),
+        linear-gradient(135deg, #f3f6fc 0%, #eef2f9 50%, #f8f4f9 100%);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    /* === GAYA KARTU LOGIN MICROSOFT FLUENT LIGHT === */
+    .login-shell {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .fluent-card {
+      background: var(--surface);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+
+    .fluent-card-body {
+      padding: 36px 40px 28px;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #3b3b3b;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #6b7280;
+      text-transform: uppercase;
+    }
+
+    .login-heading {
+      margin: 0 0 18px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .fluent-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #666666;
+      padding: 8px 2px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: transparent;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .fluent-input::placeholder {
+      color: #767676;
+    }
+
+    .fluent-input:focus {
+      border-bottom: 2px solid var(--ms-blue);
+      padding-bottom: 7px;
+    }
+
+    .helper-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--ms-blue);
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .helper-link:hover {
+      text-decoration: underline;
+      color: var(--ms-blue-hover);
+    }
+
+    .actions-right {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    .btn-fluent {
+      background: var(--ms-blue);
+      color: #ffffff;
+      border: none;
+      padding: 8px 28px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      min-width: 108px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-fluent:hover {
+      background: var(--ms-blue-hover);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text-main);
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .btn-danger {
+      background: #fde7e9;
+      color: var(--danger);
+      border: 1px solid #f4c2c7;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-danger:hover {
+      background: #f8d2d6;
+    }
+
+    .fluent-card-note {
+      background: var(--surface-subtle);
+      padding: 18px 40px;
+      font-size: 0.84rem;
+      color: #333333;
+      line-height: 1.5;
+      border-top: 1px solid #e6e6e6;
+    }
+
+    .signin-options-card {
+      margin-top: 16px;
+      background: var(--surface);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 40px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: background 0.15s ease;
+    }
+
+    .signin-options-card:hover {
+      background: #f5f5f5;
+    }
+
+    .alert {
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      display: none;
+      border-left: 3px solid transparent;
+    }
+
+    .alert.error {
+      background: #fde7e9;
+      color: #7f1d1d;
+      border-left-color: var(--danger);
+    }
+
+    .alert.warn {
+      background: #fff4ce;
+      color: #663c00;
+      border-left-color: var(--warn);
+    }
+
+    .alert.success {
+      background: #dff6dd;
+      color: #0b5a0b;
+      border-left-color: var(--success);
+    }
+
+    /* === DASHBOARD SETELAH LOGIN (FLUENT LIGHT) === */
+    .app-shell {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 170px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: var(--ms-blue);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #e6f2fb;
+      color: var(--ms-blue);
+    }
+
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+    }
+
+    .task-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 8px;
+      background: #fafafa;
+    }
+
+    .task-main {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .task-title {
+      font-weight: 600;
+    }
+
+    .task-title.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <!-- === LAYAR 1: HALAMAN MASUK FLUENT LIGHT (LANGSUNG TAMPIL, TIDAK PERNAH LAYAR KOSONG) === -->
+    <section id="loginSection" class="login-shell">
+      <div class="fluent-card">
+        <div class="fluent-card-body">
+          <div class="brand-header">
+            <!-- Logo aplikasi crudesnt (bukan tiruan perusahaan lain; untuk logo perusahaan asli atur di Entra ID Company Branding) -->
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="9" height="9" fill="#0067b8" />
+              <rect x="13" y="2" width="9" height="9" fill="#50a0e0" />
+              <rect x="2" y="13" width="9" height="9" fill="#50a0e0" />
+              <rect x="13" y="13" width="9" height="9" fill="#004e8c" />
+            </svg>
+            <div>
+              <div class="brand-title">crudesnt</div>
+              <div class="brand-sub">Workspace</div>
+            </div>
+          </div>
+
+          <h1 class="login-heading">Masuk</h1>
+
+          <div id="loginAlert" class="alert"></div>
+
+          <!-- Form ini HANYA meminta email sebagai OIDC login_hint -> langsung diarahkan ke login.microsoftonline.com -->
+          <!-- TIDAK PERNAH meminta password di halaman ini demi keamanan OAuth2/OIDC standar industri -->
+          <form id="loginHintForm">
+            <input id="emailHintInput" type="email" class="fluent-input" placeholder="someone@example.com"
+              autocomplete="username" required />
+
+            <div>
+              <button id="accessHelpBtn" type="button" class="helper-link">
+                Tidak bisa mengakses akun Anda?
+              </button>
+            </div>
+
+            <div id="accessHelpText" class="muted hidden" style="margin-top: 8px; font-size: 0.8rem;">
+              Akses aplikasi dibatasi khusus untuk <strong>3 akun Microsoft terdaftar</strong>. Hubungi administrator IT
+              untuk mendaftarkan email Anda di <code>MicrosoftAuth:AllowedUsers</code>.
+            </div>
+
+            <div class="actions-right">
+              <button type="submit" class="btn-fluent">Berikutnya</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="fluent-card-note">
+          Masukkan akun Microsoft Anda di atas untuk melanjutkan ke halaman masuk resmi Microsoft. Jika Anda memiliki
+          pertanyaan tentang login Anda, silakan hubungi administrator IT Anda.
+        </div>
+      </div>
+
+      <!-- Kartu kedua di bawah (persis gaya "Opsi masuk" pada layar Entra ID) -->
+      <a href="/api/v1/auth/microsoft-login" class="signin-options-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.6" aria-hidden="true">
+          <circle cx="8" cy="15" r="4" />
+          <path d="M11 12l9-9M17 6l3 3M14 9l2 2" />
+        </svg>
+        <span>Opsi masuk</span>
+      </a>
+    </section>
+
+    <!-- === LAYAR 2: DASHBOARD FULLSTACK (TAMPIL SETELAH LOLOS LOGIN MICROSOFT & ALLOWLIST 3 USER) === -->
+    <section id="appSection" class="app-shell hidden">
+      <div id="appAlert" class="alert"></div>
+
+      <div class="app-card row" style="justify-content: space-between;">
+        <div>
+          <strong id="userDisplay"></strong>
+          <span class="badge" style="margin-left: 6px;">Akun Microsoft Terverifikasi</span>
+          <div class="muted" id="emailDisplay"></div>
+        </div>
+        <button id="logoutBtn" type="button" class="btn-secondary">Keluar</button>
+      </div>
+
+      <div class="app-card">
+        <h3 style="margin: 0 0 12px;">Tambah Tugas Baru</h3>
+        <form id="createTaskForm" class="row">
+          <input id="taskTitle" type="text" class="field" placeholder="Judul tugas..." required />
+          <input id="taskDesc" type="text" class="field" placeholder="Deskripsi (opsional)" />
+          <button type="submit" class="btn-fluent">+ Tambah</button>
+        </form>
+      </div>
+
+      <div class="app-card">
+        <div class="row">
+          <input id="searchInput" type="text" class="field" placeholder="Cari judul tugas..." />
+          <select id="statusFilter" class="field" style="max-width: 190px;">
+            <option value="">Semua Status</option>
+            <option value="false">Belum Selesai</option>
+            <option value="true">Sudah Selesai</option>
+          </select>
+          <button id="searchBtn" type="button" class="btn-secondary">Cari</button>
+        </div>
+
+        <ul id="taskList" class="task-list"></ul>
+
+        <div class="pagination">
+          <button id="prevPageBtn" type="button" class="btn-secondary">← Sebelumnya</button>
+          <span id="pageInfo" class="muted">Halaman 1</span>
+          <button id="nextPageBtn" type="button" class="btn-secondary">Berikutnya →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // FRONTEND CLIENT (Cookie BFF + Auto-Redirect ke Login Resmi Microsoft)
+    // =========================================================================
+
+    const API_BASE = "/api/v1";
+    let currentPage = 1;
+    let totalPages = 1;
+
+    function showAlert(boxId, message, type = "error") {
+      const box = document.getElementById(boxId);
+      box.textContent = message; // Anti-XSS: selalu gunakan textContent
+      box.className = `alert ${type}`;
+      box.style.display = "block";
+    }
+
+    function clearAlert(boxId) {
+      document.getElementById(boxId).style.display = "none";
+    }
+
+    async function extractErrorMessage(response) {
+      try {
+        const data = await response.json();
+        if (data.errors) {
+          const firstKey = Object.keys(data.errors)[0];
+          return data.errors[firstKey][0];
+        }
+        return data.detail || data.title || `Request gagal (HTTP ${response.status})`;
+      } catch {
+        return `Request gagal (HTTP ${response.status})`;
+      }
+    }
+
+    // Wrapper Fetch API untuk Cookie BFF + Header Anti-CSRF "X-CSRF: 1"
+    async function apiFetch(path, options = {}) {
+      const method = (options.method || "GET").toUpperCase();
+      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+
+      if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+        headers["X-CSRF"] = "1";
+      }
+
+      return fetch(`${API_BASE}${path}`, {
+        ...options,
+        method,
+        headers,
+        credentials: "same-origin"
+      });
+    }
+
+    // Toggle info bantuan "Tidak bisa mengakses akun Anda?"
+    document.getElementById("accessHelpBtn").onclick = () => {
+      document.getElementById("accessHelpText").classList.toggle("hidden");
+    };
+
+    // Submit email (login_hint) -> arahkan browser ke endpoint OIDC Microsoft resmi
+    document.getElementById("loginHintForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("emailHintInput").value.trim();
+      const target = email
+        ? `/api/v1/auth/microsoft-login?email=${encodeURIComponent(email)}`
+        : "/api/v1/auth/microsoft-login";
+      window.location.href = target;
+    });
+
+    // Baca pesan error/status dari URL query (?error=... atau ?logged_out=1)
+    function readUrlState() {
+      const params = new URLSearchParams(window.location.search);
+      const error = params.get("error");
+      const loggedOut = params.get("logged_out") === "1";
+
+      if (error === "not_allowed") {
+        showAlert("loginAlert", "Akses ditolak: Akun Microsoft Anda tidak termasuk dalam 3 user yang diizinkan mengakses aplikasi ini.", "error");
+      } else if (error === "dev_email_required") {
+        showAlert("loginAlert", "Mode simulasi lokal aktif: ketik salah satu dari 3 email di appsettings.json lalu klik Berikutnya.", "warn");
+        document.getElementById("emailHintInput").focus();
+      } else if (error === "azure_not_configured") {
+        showAlert("loginAlert", "Konfigurasi Azure Entra ID belum lengkap. Isi ClientId (GUID valid) & ClientSecret terlebih dahulu.", "warn");
+      } else if (error === "microsoft_login_failed") {
+        showAlert("loginAlert", "Proses masuk Microsoft dibatalkan atau gagal. Silakan coba lagi.", "error");
+      } else if (loggedOut) {
+        showAlert("loginAlert", "Anda telah keluar dari sesi aplikasi.", "success");
+      }
+
+      if (error || loggedOut) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      return { hasError: Boolean(error), loggedOut };
+    }
+
+    async function checkSession(urlState) {
+      try {
+        const res = await apiFetch("/auth/me");
+
+        if (res.status === 401) {
+          // Cek apakah konfigurasi Azure sudah lengkap & AutoRedirectToMicrosoft aktif
+          const statusRes = await apiFetch("/auth/status");
+          if (statusRes.ok) {
+            const status = await statusRes.json();
+
+            // Persis seperti SharePoint: jika Azure sudah dikonfigurasi & tidak ada error/logout, langsung redirect ke Microsoft!
+            if (status.isMicrosoftConfigured && status.autoRedirectToMicrosoft && !urlState.hasError && !urlState.loggedOut) {
+              window.location.replace("/api/v1/auth/microsoft-login");
+              return;
+            }
+          }
+
+          document.getElementById("loginSection").classList.remove("hidden");
+          document.getElementById("appSection").classList.add("hidden");
+          return;
+        }
+
+        if (res.status === 404) {
+          document.getElementById("loginSection").classList.remove("hidden");
+          document.getElementById("appSection").classList.add("hidden");
+          showAlert("loginAlert", "Server yang berjalan masih versi lama. Tekan Ctrl+C di terminal lalu jalankan ulang: dotnet run --project crudesnt", "warn");
+          return;
+        }
+
+        if (res.status === 403) {
+          document.getElementById("loginSection").classList.remove("hidden");
+          document.getElementById("appSection").classList.add("hidden");
+          showAlert("loginAlert", await extractErrorMessage(res), "error");
+          return;
+        }
+
+        if (!res.ok) {
+          document.getElementById("loginSection").classList.remove("hidden");
+          showAlert("loginAlert", await extractErrorMessage(res), "error");
+          return;
+        }
+
+        const user = await res.json();
+        document.getElementById("userDisplay").textContent = user.fullName;
+        document.getElementById("emailDisplay").textContent = user.email;
+        document.getElementById("loginSection").classList.add("hidden");
+        document.getElementById("appSection").classList.remove("hidden");
+        await loadTasks();
+      } catch {
+        document.getElementById("loginSection").classList.remove("hidden");
+        document.getElementById("appSection").classList.add("hidden");
+        showAlert("loginAlert", "Tidak dapat terhubung ke backend API. Pastikan Anda sudah restart server: dotnet run --project crudesnt", "warn");
+      }
+    }
+
+    document.getElementById("logoutBtn").onclick = async () => {
+      await apiFetch("/auth/logout", { method: "POST" });
+      window.location.href = "/?logged_out=1";
+    };
+
+    // --- READ TUGAS ---
+    async function loadTasks() {
+      const search = document.getElementById("searchInput").value.trim();
+      const status = document.getElementById("statusFilter").value;
+
+      const params = new URLSearchParams({ page: String(currentPage), pageSize: "5" });
+      if (search) params.append("search", search);
+      if (status) params.append("isCompleted", status);
+
+      const res = await apiFetch(`/tasks?${params.toString()}`);
+      if (!res.ok) {
+        showAlert("appAlert", await extractErrorMessage(res), "error");
+        return;
+      }
+
+      const paged = await res.json();
+      totalPages = Math.max(1, paged.totalPages);
+
+      const listEl = document.getElementById("taskList");
+      listEl.innerHTML = "";
+
+      if (paged.items.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "muted";
+        empty.textContent = "Belum ada tugas yang cocok.";
+        listEl.appendChild(empty);
+      } else {
+        paged.items.forEach(task => {
+          const li = document.createElement("li");
+          li.className = "task-item";
+
+          const main = document.createElement("div");
+          main.className = "task-main";
+          main.title = "Klik untuk ubah status selesai";
+          main.onclick = () => toggleTask(task);
+
+          const titleEl = document.createElement("div");
+          titleEl.className = `task-title ${task.isCompleted ? "done" : ""}`;
+          titleEl.textContent = `${task.isCompleted ? "✓ " : "○ "}${task.title}`;
+          main.appendChild(titleEl);
+
+          if (task.description) {
+            const descEl = document.createElement("div");
+            descEl.className = "task-desc";
+            descEl.textContent = task.description;
+            main.appendChild(descEl);
+          }
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-danger";
+          delBtn.textContent = "Hapus";
+          delBtn.onclick = () => deleteTask(task.id);
+
+          li.appendChild(main);
+          li.appendChild(delBtn);
+          listEl.appendChild(li);
+        });
+      }
+
+      document.getElementById("pageInfo").textContent =
+        `Halaman ${paged.page} dari ${totalPages} (Total ${paged.totalCount} tugas)`;
+      document.getElementById("prevPageBtn").disabled = currentPage <= 1;
+      document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
+    }
+
+    // --- CREATE TUGAS ---
+    document.getElementById("createTaskForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlert("appAlert");
+
+      const title = document.getElementById("taskTitle").value;
+      const description = document.getElementById("taskDesc").value;
+
+      const res = await apiFetch("/tasks", {
+        method: "POST",
+        body: JSON.stringify({ title, description: description || null })
+      });
+
+      if (!res.ok) {
+        showAlert("appAlert", await extractErrorMessage(res), "error");
+        return;
+      }
+
+      document.getElementById("createTaskForm").reset();
+      currentPage = 1;
+      await loadTasks();
+    });
+
+    // --- UPDATE TUGAS ---
+    async function toggleTask(task) {
+      clearAlert("appAlert");
+      const res = await apiFetch(`/tasks/${task.id}`, {
+        method: "PUT",
+        body: JSON.stringify({
+          title: task.title,
+          description: task.description,
+          isCompleted: !task.isCompleted
+        })
+      });
+
+      if (!res.ok) {
+        showAlert("appAlert", await extractErrorMessage(res), "error");
+        return;
+      }
+
+      await loadTasks();
+    }
+
+    // --- DELETE TUGAS ---
+    async function deleteTask(id) {
+      clearAlert("appAlert");
+      const res = await apiFetch(`/tasks/${id}`, { method: "DELETE" });
+      if (!res.ok) {
+        showAlert("appAlert", await extractErrorMessage(res), "error");
+        return;
+      }
+
+      await loadTasks();
+    }
+
+    document.getElementById("searchBtn").onclick = () => { currentPage = 1; loadTasks(); };
+    document.getElementById("statusFilter").onchange = () => { currentPage = 1; loadTasks(); };
+    document.getElementById("prevPageBtn").onclick = () => { if (currentPage > 1) { currentPage--; loadTasks(); } };
+    document.getElementById("nextPageBtn").onclick = () => { if (currentPage < totalPages) { currentPage++; loadTasks(); } };
+
+    const urlState = readUrlState();
+    checkSession(urlState);
+  </script>
+</body>
+
+</html>

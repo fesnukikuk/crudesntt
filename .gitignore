@@ -1,0 +1,75 @@
+# =========================
+# .gitignore Standar Industri — .NET 8 / ASP.NET Core Web API
+# =========================================================================
+
+# --- Hasil Kompilasi, Build & Publish .NET ---
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+out/
+publish/
+artifacts/
+*.binlog
+*.log
+*.cache
+
+# --- Hasil Automated Testing & Code Coverage (dotnet test) ---
+TestResults/
+*.coverage
+*.coveragexml
+coverage*.xml
+coverage*.json
+coverage*.info
+
+# --- Cache & Paket NuGet ---
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+
+# --- Database Lokal (SQLite) ---
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+
+# --- Secret, Sertifikat & Konfigurasi Sensitif Lokal ---
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.Local.json
+appsettings.*.local.json
+*.pfx
+*.cer
+*.key
+*.pem
+
+# --- Pengaturan IDE & Editor (Visual Studio, VS Code, JetBrains Rider) ---
+.vs/
+.vscode/
+.idea/
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.csproj.user
+*.DotSettings.user
+*.swp
+*.swo
+*~
+
+# --- File Sampah Sistem Operasi (Windows & macOS) ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+.AppleDouble
+.LSOverride
