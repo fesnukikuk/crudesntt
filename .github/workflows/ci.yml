@@ -81,8 +81,10 @@ jobs:
       - name: Checkout kode sumber
         uses: actions/checkout@v4
 
-      - name: Setup Docker Buildx
+      - name: Setup Docker Buildx (driver lokal, tanpa pull dari Docker Hub)
         uses: docker/setup-buildx-action@v3
+        with:
+          driver: docker
 
       - name: Login ke GitHub Container Registry (ghcr.io)
         if: github.event_name != 'pull_request'
@@ -107,5 +109,6 @@ jobs:
           context: ./crudesnt
           file: ./crudesnt/Dockerfile
           push: ${{ github.event_name != 'pull_request' }}
+          provenance: false # Driver 'docker' tidak mendukung attestation provenance
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
